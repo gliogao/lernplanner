@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="de-CH" data-ui="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1240e0">
+<meta name="theme-color" content="#0f1530">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <title>polyplanner · Lernphase HS26</title>
@@ -468,7 +468,7 @@ function route() {
   views[current](box);
 }
 function applyTheme() {
-  const t = S.theme || 'hell', vt = document.documentElement.dataset.theme;
+  const t = S.theme || 'dunkel', vt = document.documentElement.dataset.theme;
   const dark = t === 'dunkel' || (t === 'auto' && (vt ? vt === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches));
   if ((document.documentElement.dataset.ui === 'dark') !== dark) document.documentElement.dataset.ui = dark ? 'dark' : 'light';
 }
@@ -1112,7 +1112,7 @@ function renderSettings(el) {
         <p class="muted small">Exportiert Plan, Fächer, Lernstoff-Einträge, To-Dos und Fokuszeiten als JSON. Die PDFs selbst sind nicht enthalten.</p>
         <div class="row"><button class="btn" id="exp">Exportieren</button><label class="btn">Importieren<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>
       <div class="card"><h2>Darstellung</h2>
-        <div class="seg" id="sTheme">${[['hell', 'Hell'], ['dunkel', 'Dunkel'], ['auto', 'Wie System']].map(([v, l]) => `<button type="button" data-v="${v}" class="${(S.theme || 'hell') === v ? 'on' : ''}" style="${(S.theme || 'hell') === v ? 'background:var(--ac);color:var(--on)' : ''}">${l}</button>`).join('')}</div></div>
+        <div class="seg" id="sTheme">${[['hell', 'Hell'], ['dunkel', 'Dunkel'], ['auto', 'Wie System']].map(([v, l]) => `<button type="button" data-v="${v}" class="${(S.theme || 'dunkel') === v ? 'on' : ''}" style="${(S.theme || 'dunkel') === v ? 'background:var(--ac);color:var(--on)' : ''}">${l}</button>`).join('')}</div></div>
       <div class="card"><h2>Unterlagen-Ordner</h2>
         <label class="form"><span class="muted small">Ordner mit deinen Unterlagen (für die Mac-App)</span><input type="text" id="sBase" value="${esc(S.examBase)}"></label>
         <div class="row" style="margin-top:10px" id="instRow"></div></div>
